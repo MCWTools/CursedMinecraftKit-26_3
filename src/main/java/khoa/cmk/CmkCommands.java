@@ -106,7 +106,7 @@ public final class CmkCommands {
 
 		var maxStackNode = Commands.literal("maxstack")
 			.requires(CmkCommands::isOp)
-			.then(Commands.argument("size", IntegerArgumentType.integer(1, 99))
+			.then(Commands.argument("size", IntegerArgumentType.integer(1, khoa.api.stack.KhoaStackLimit.MAX))
 				.executes(CmkCommands::maxStack));
 
 		// Unlike /maxstack (doesn't touch the held count), this strips
@@ -114,12 +114,12 @@ public final class CmkCommands {
 		// damageable and stackable - see ItemStack#validateComponents,
 		// "cannot be both damageable and stackable"), and immediately fills
 		// the slot to the new max so a normally-unstackable item (tools,
-		// etc.) becomes an actual stack of that size right away. Capped at
-		// 99 - going higher runs into other vanilla assumptions (inventory
-		// sync, other mods reading counts) that misbehave outside that range.
+		// etc.) becomes an actual stack of that size right away. Vanilla caps
+		// stacks at 99; KhoaAPILibs lifts that (KhoaStackLimit.enable() in the
+		// mod initializer), so the limit here is KhoaStackLimit.MAX.
 		var stackNode = Commands.literal("stack")
 			.requires(CmkCommands::isOp)
-			.then(Commands.argument("size", IntegerArgumentType.integer(1, 99))
+			.then(Commands.argument("size", IntegerArgumentType.integer(1, khoa.api.stack.KhoaStackLimit.MAX))
 				.executes(CmkCommands::stack));
 
 		// Sets remaining durability on the held item. If the item has no
@@ -264,11 +264,11 @@ public final class CmkCommands {
 				.executes(CmkCommands::actAsTotem))
 			.then(Commands.literal("maxstack")
 				.requires(CmkCommands::isOp)
-				.then(Commands.argument("size", IntegerArgumentType.integer(1, 99))
+				.then(Commands.argument("size", IntegerArgumentType.integer(1, khoa.api.stack.KhoaStackLimit.MAX))
 					.executes(CmkCommands::maxStack)))
 			.then(Commands.literal("stack")
 				.requires(CmkCommands::isOp)
-				.then(Commands.argument("size", IntegerArgumentType.integer(1, 99))
+				.then(Commands.argument("size", IntegerArgumentType.integer(1, khoa.api.stack.KhoaStackLimit.MAX))
 					.executes(CmkCommands::stack)))
 			.then(Commands.literal("durability")
 				.requires(CmkCommands::isOp)

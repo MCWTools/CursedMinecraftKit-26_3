@@ -21,6 +21,12 @@ public class CursedMinecraftKit implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
+		// Lift the vanilla 99 stack cap (item[max_stack_size=1000], /maxstack, counts above 99).
+		khoa.api.stack.KhoaStackLimit.enable();
+
+		// Lift the vanilla 99 stack cap (max_stack_size / count) so item[max_stack_size=1000] works.
+		khoa.api.stack.KhoaStackLimit.enable();
+
 		khoa.cmk.CmkCommands.register();
 
 		LOGGER.info("Cursed Minecraft Kit loaded.");
